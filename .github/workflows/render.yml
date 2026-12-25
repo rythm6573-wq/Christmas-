@@ -17,12 +17,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project if needed
         run: |
-          if [ ! -f package.json ]; then
-            Z=$(ls *.zip 2>/dev/null | head -1)
-            [ -z "$Z" ] && { echo "::error::No package.json and no .zip in the repository root"; ls -la; exit 1; }
-            unzip -oq "$Z" -x '.github/*'
+          ls -la
+          Z=$(ls naughty*.zip 2>/dev/null | head -1)
+          if [ -n "$Z" ]; then
+            echo "Using $Z"; unzip -oq "$Z" -x '.github/*'
           fi
-          ls
+          [ -d src/videos/05_roblox_naughty ] && [ -f package-lock.json ] || { echo "::error::Project not found. Upload naughty_kid_project.zip to the main page of the repository."; exit 1; }
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm ci
@@ -43,12 +43,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project if needed
         run: |
-          if [ ! -f package.json ]; then
-            Z=$(ls *.zip 2>/dev/null | head -1)
-            [ -z "$Z" ] && { echo "::error::No package.json and no .zip in the repository root"; ls -la; exit 1; }
-            unzip -oq "$Z" -x '.github/*'
+          ls -la
+          Z=$(ls naughty*.zip 2>/dev/null | head -1)
+          if [ -n "$Z" ]; then
+            echo "Using $Z"; unzip -oq "$Z" -x '.github/*'
           fi
-          ls
+          [ -d src/videos/05_roblox_naughty ] && [ -f package-lock.json ] || { echo "::error::Project not found. Upload naughty_kid_project.zip to the main page of the repository."; exit 1; }
       - uses: actions/download-artifact@v4
         with: {pattern: part-*, path: parts, merge-multiple: true}
       - name: Join and add sound
@@ -60,3 +60,4 @@ jobs:
             -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart naughty_kid.mp4
       - uses: actions/upload-artifact@v4
         with: {name: naughty-kid-video, path: naughty_kid.mp4}
+          
